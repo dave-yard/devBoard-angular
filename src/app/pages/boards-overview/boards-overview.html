@@ -1,1 +1,59 @@
-<p>boards-overview works!</p>
+<!-- src/app/pages/boards-overview/boards-overview.html -->
+<section class="mx-auto max-w-6xl px-4 py-8">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-slate-200">Deine Boards</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        Verwalte deine Projekte oder lege ein neues Board an.
+      </p>
+    </div>
+
+    <!-- Neues Board anlegen -->
+    <form (ngSubmit)="onCreateBoard()" class="flex w-full max-w-md gap-2">
+      <input
+        type="text"
+        name="boardTitle"
+        [ngModel]="newBoardTitle()"
+        (ngModelChange)="newBoardTitle.set($event)"
+        placeholder="Neuer Board-Titel..."
+        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+      />
+      <button
+        type="submit"
+        [disabled]="creating() || !newBoardTitle().trim()"
+        class="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {{ creating() ? 'Erstelle...' : '+ Board' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- Fehlermeldung (z. B. RLS / Auth oder doppelter Titel) -->
+  @if (boardService.error(); as errorMsg) {
+    <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ errorMsg }}
+    </div>
+  }
+
+  <!-- Ladezustand & Karten-Grid -->
+  @if (boardService.loading()) {
+    <p class="text-sm text-slate-500">Boards werden geladen...</p>
+  } @else if (boardService.boards().length === 0) {
+    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
+      <p class="text-sm font-medium text-slate-700">Noch keine Boards vorhanden.</p>
+      <p class="mt-1 text-xs text-slate-500">
+        Gib oben einen Titel ein, um dein erstes Board anzulegen.
+      </p>
+    </div>
+  } @else {
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (board of boardService.boards(); track board.id) {
+        <app-board-card
+          [board]="board"
+          (selectBoard)="onOpenBoard($event)"
+          (deleteBoard)="onDeleteBoard($event)"
+        />
+      }
+    </div>
+  }
+</section>

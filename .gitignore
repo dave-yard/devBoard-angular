@@ -48,3 +48,4 @@ supabase/.temp/
 .env
 .env.*
 !.env.example
+src/environments/environment.ts

@@ -1,1 +1,27 @@
-<p>board-card works!</p>
+<article
+  (click)="onCardClick()"
+  class="group relative flex cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+>
+  <div class="flex items-start justify-between gap-3">
+    <h2 class="text-lg font-semibold text-slate-900 group-hover:text-indigo-600">
+      {{ board().title }}
+    </h2>
+
+    <button
+      type="button"
+      (click)="onDeleteClick($event)"
+      title="Board löschen"
+      class="rounded-lg px-2.5 py-1 text-xs font-medium text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+    >
+      Löschen
+    </button>
+  </div>
+  <div class="mt-0 flex items-center gap-1 text-xs text-slate-500">
+    <span>Spalten: {{ board().columnCount }}</span>
+    <span>Tickets: {{ board().threadCount }}</span>
+  </div>
+  <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+    <span>Erstellt am {{ board().createdAt | date: 'dd.MM.yyyy' }}</span>
+    <span class="font-medium text-indigo-600 group-hover:underline">Öffnen →</span>
+  </div>
+</article>

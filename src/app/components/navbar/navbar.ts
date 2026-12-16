@@ -6,7 +6,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
 })
 export class NavbarComponent {
   protected readonly appName = signal('DevBoard');

@@ -1,0 +1,44 @@
+<header
+  class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-800 bg-slate-900/95 px-6 backdrop-blur"
+>
+  <!-- Linke Seite: Branding + Hauptnavigation -->
+  <div class="flex items-center gap-6">
+    <a
+      routerLink="/"
+      class="text-base font-bold tracking-tight text-white transition hover:text-indigo-400"
+    >
+      {{ appName() }}
+    </a>
+
+    <nav class="flex items-center gap-4 text-sm" aria-label="Hauptnavigation">
+      <a
+        routerLink="/"
+        routerLinkActive="text-indigo-400 font-medium"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="text-slate-300 transition hover:text-white"
+      >
+        Boards
+      </a>
+
+      <a
+        routerLink="/profile"
+        routerLinkActive="text-indigo-400 font-medium"
+        class="text-slate-300 transition hover:text-white"
+      >
+        Profil
+      </a>
+    </nav>
+  </div>
+
+  <!-- Rechte Seite: Schnellzugriff auf Profil & Einstellungen -->
+  <div class="flex items-center gap-3">
+    <button
+      type="button"
+      routerLink="/profile"
+      (click)="onProfileClick()"
+      class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-700"
+    >
+      {{ profileLabel() }}
+    </button>
+  </div>
+</header>

@@ -1,0 +1,7 @@
+<div class="thread-list">
+  @for (thread of threads(); track thread.id) {
+    <app-thread-card [thread]="thread" />
+  } @empty {
+    <p class="empty-hint">Keine Threads in dieser Spalte.</p>
+  }
+</div>

@@ -3,7 +3,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BoardCardComponent } from '../../components/board-card/board-card';
-import { BoardService } from '../../services/board.service';
+import { BoardService } from '../../services/board-service/board.service';
 
 @Component({
   selector: 'app-boards-overview',
@@ -42,6 +42,7 @@ export class BoardsOverviewComponent implements OnInit {
 
   protected onOpenBoard(boardId: string): void {
     // Falls deine Route '/board/:id' nutzt, hier entsprechend ['board', boardId] übergeben
-    void this.router.navigate(['/board'], { queryParams: { id: boardId } });
+    //void this.router.navigate(['/board'], { queryParams: { id: boardId } });
+    void this.router.navigate(['/board', boardId]);
   }
 }

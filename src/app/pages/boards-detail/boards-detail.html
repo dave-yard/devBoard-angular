@@ -1,1 +1,108 @@
-<p>boards-detail works!</p>
+<div
+  class="-mx-6 -mb-8 flex h-[calc(100dvh-5.5rem)] w-[calc(100%+3rem)] min-w-0 flex-col overflow-hidden"
+>
+  <!-- Header bleibt oben fixiert (shrink-0) -->
+  <header
+    class="mb-6 flex shrink-0 flex-col gap-5 border-b border-slate-800 pb-6 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <!-- ... dein bestehender Header-Inhalt ... -->
+  </header>
+
+  @if (boardDetailService.loading()) {
+    <section
+      aria-label="Board wird geladen"
+      class="flex min-h-0 min-w-0 flex-1 gap-4 overflow-x-auto pb-4"
+    >
+      @for (skeleton of [1, 2, 3]; track skeleton) {
+        <div
+          class="h-full w-80 shrink-0 animate-pulse rounded-xl border border-slate-800 bg-slate-900 p-5 sm:w-96"
+        >
+          <div class="mb-5 h-5 w-2/5 rounded bg-slate-700"></div>
+          <div class="space-y-3">
+            <div class="h-20 rounded-lg bg-slate-800"></div>
+            <div class="h-20 rounded-lg bg-slate-800"></div>
+          </div>
+        </div>
+      }
+    </section>
+  } @else if (boardDetailService.error(); as error) {
+    <!-- ... dein Error-Block ... -->
+  } @else if (boardDetailService.board()) {
+    <!-- Treffer-/Spalten-Zeile bleibt ebenfalls fixiert (shrink-0) -->
+    <div
+      class="mx-4 mb-4 flex shrink-0 flex-wrap items-center justify-between gap-2 text-sm text-slate-300"
+    >
+      <p>
+        @if (searchTerm().trim()) {
+          {{ visibleThreadCount() }} von {{ totalThreadCount() }} Tickets gefunden
+        } @else {
+          {{ totalThreadCount() }} Tickets in {{ boardDetailService.columns().length }} Spalten
+        }
+      </p>
+      @if (searchTerm().trim()) {
+        <button
+          type="button"
+          (click)="searchTerm.set('')"
+          class="font-medium text-indigo-300 underline decoration-indigo-500/60 underline-offset-4 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+        >
+          Suche zurücksetzen
+        </button>
+      }
+    </div>
+
+    @if (boardDetailService.columns().length === 0) {
+      <section
+        class="rounded-xl border border-dashed border-slate-700 bg-slate-900/60 px-6 py-12 text-center"
+      >
+        <h2 class="text-lg font-semibold text-white">Noch keine Spalten</h2>
+        <p class="mt-2 text-sm text-slate-300">
+          Für dieses Board wurden noch keine Spalten und Tickets angelegt.
+        </p>
+      </section>
+    } @else if (filteredColumns().length === 0) {
+      <section
+        class="rounded-xl border border-dashed border-slate-700 bg-slate-900/60 px-6 py-12 text-center"
+      >
+        <h2 class="text-lg font-semibold text-white">Keine passenden Tickets</h2>
+        <p class="mt-2 text-sm text-slate-300">
+          Ändere den Suchbegriff oder setze die Suche zurück.
+        </p>
+      </section>
+    } @else {
+      <!-- Nimmt den gesamten restlichen Platz bis zum unteren Fensterrand ein -->
+      <section
+        aria-label="Board-Spalten und Tickets"
+        class="mx-3 flex min-h-0 min-w-0 flex-1 items-start gap-4 overflow-x-auto pb-4"
+      >
+        @for (column of filteredColumns(); track column.id) {
+          <section
+            class="flex max-h-full w-80 shrink-0 flex-col self-start rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:w-96 sm:p-5"
+          >
+            <header
+              class="mb-4 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 pb-3"
+            >
+              <h2 class="wrap-break-words text-base font-semibold text-white">
+                {{ column.title }}
+              </h2>
+              <span
+                class="ml-3 shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium tabular-nums text-slate-300"
+                [attr.aria-label]="column.threads.length + ' Tickets '"
+              >
+                {{ column.threads.length }}
+              </span>
+            </header>
+
+            <!-- Nur die Tickets innerhalb der Spalte scrollen vertikal -->
+            <div class="min-h-0 flex-1 overflow-y-auto pr-1">
+              <app-thread-list [threads]="column.threads" />
+            </div>
+          </section>
+        }
+      </section>
+    }
+  } @else {
+    <p class="rounded-xl border border-slate-800 bg-slate-900 p-6 text-center text-slate-300">
+      Kein Board ausgewählt.
+    </p>
+  }
+</div>

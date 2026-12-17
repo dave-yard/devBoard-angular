@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { BoardOverviewItem, BoardRow } from '../models/board.model';
-import { SupabaseService } from './supabase.service';
+import { BoardOverviewItem, BoardRow } from '../../models/board.model';
+import { SupabaseService } from '../supabase.service';
 
 interface BoardOverviewQueryRow extends BoardRow {
   BoardColumn?: Array<{
